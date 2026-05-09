@@ -33,70 +33,8 @@ export function Hero() {
         <Image src={assets.bottomLeftFlash} alt="Flash" width={300} height={450} quality={100} className="object-contain" />
       </div>
 
-      {/* Nav Section */}
-      <div className="relative z-30 mx-auto w-full max-w-[1200px] px-6 pt-6 lg:px-12">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <div className="text-[22px] font-semibold text-white">
-            Yashvardhan<span className="text-[#FF6A00]">.</span>
-          </div>
-
-          {/* Hamburger (Mobile Only) */}
-          <div className="lg:hidden text-white cursor-pointer order-last">
-            <svg width="24" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-          </div>
-
-          {/* Desktop Nav Actions */}
-          <div className="hidden lg:flex items-center gap-4">
-            <nav className="h-[46px] flex items-center gap-1 rounded-full border border-white/30 bg-[#111111]/80 px-2 backdrop-blur-md">
-              {["Home", "Skills", "Experience", "Connect"].map((item, idx) => (
-                <a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  className={`rounded-full px-5 py-2 text-[13px] transition-colors ${idx === 0 ? "text-[#FF6A00] font-medium" : "text-[#EAEAEA] hover:text-white"
-                    }`}
-                >
-                  {item}
-                </a>
-              ))}
-            </nav>
-
-            {/* Download Resume Button */}
-            <button className="flex h-[46px] items-center gap-2 rounded-full border border-[#fb5209] px-5 text-[13px] text-white transition-colors hover:bg-white/5">
-              <div className="relative w-7 h-7 flex-shrink-0">
-                <Image src="/Home/Hero/Download%20Resume%20Icon.png" alt="Download" fill className="object-contain" />
-              </div>
-              <span className="leading-tight text-[11px] text-left">Download<br /><span className="opacity-70">Resume</span></span>
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Header Pill & Button Stack - HIDDEN AS REQUESTED */}
-        <div className="hidden">
-          <nav className="flex h-[44px] items-center justify-between rounded-full border border-white/10 bg-[#111111]/80 px-4 backdrop-blur-md overflow-x-auto no-scrollbar">
-            {["Home", "Skills", "Experience", "Connect"].map((item, idx) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className={`text-[12px] whitespace-nowrap px-2 transition-colors ${idx === 0 ? "text-[#FF6A00] font-medium" : "text-[#EAEAEA]"
-                  }`}
-              >
-                {item}
-              </a>
-            ))}
-          </nav>
-          <button className="flex h-[44px] w-fit items-center gap-3 rounded-full border border-[#fb5209] px-6 text-white bg-black/40">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
-              <path d="M14 3v5h5" /><path d="M12 17v-4" /><path d="M9 14l3 3 3-3" />
-            </svg>
-            <span className="text-[13px] font-medium">Download Resume</span>
-          </button>
-        </div>
-      </div>
+      {/* Header space filler or padding if needed, but Hero is h-screen so it's fine */}
+      <div className="h-[80px] lg:h-[100px] shrink-0" />
 
       {/* Main Content Area */}
       <div className="mx-auto relative flex-1 flex w-full max-w-[1200px] px-6 lg:px-12 items-center lg:items-center flex-col lg:flex-row min-h-0 overflow-y-auto lg:overflow-visible">
@@ -132,16 +70,16 @@ export function Hero() {
               </svg>
             </div>
             <p className="mb-6 text-[14px] leading-relaxed text-white/90">
-              Great understanding of UX and attention to detail. The final designs
-              were both visually appealing and user-friendly.
+              Yashvardhan’s professionalism and enthusiasm are commendable. 
+              He adapts quickly to fast-paced environments.
             </p>
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 overflow-hidden rounded-full border border-white/20">
-                <Image src="https://i.pravatar.cc/150?u=carolina" width={40} height={40} alt="Carolina Abott" unoptimized />
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#f4d1ca] via-[#ad684f] to-[#57291b] text-[12px] font-bold text-white border border-white/20">
+                AT
               </div>
               <div>
-                <h4 className="text-[14px] font-semibold text-white">Carolina Abott</h4>
-                <p className="text-[12px] text-white/60">Business Owner</p>
+                <h4 className="text-[14px] font-semibold text-white">Ankush Tomar</h4>
+                <p className="text-[12px] text-white/60">Team Lead, Ienergizer</p>
               </div>
             </div>
           </div>

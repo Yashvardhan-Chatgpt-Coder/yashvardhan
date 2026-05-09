@@ -1,14 +1,16 @@
+"use client";
+
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 
 const coreSkills = [
-  { title: "UI/UX Design", value: 95, icon: "monitor" },
-  { title: "User Research", value: 90, icon: "users" },
-  { title: "Interaction Design", value: 85, icon: "cursor" },
-  { title: "Wireframing & Prototyping", value: 90, icon: "grid" },
-  { title: "Visual Design", value: 95, icon: "diamond" },
-  { title: "Design Systems", value: 85, icon: "layers" },
-  { title: "Usability Testing", value: 80, icon: "check" },
+  { title: "SEO & SEM", value: 75, icon: "monitor" },
+  { title: "Social Media Marketing", value: 90, icon: "users" },
+  { title: "Content Strategy", value: 80, icon: "cursor" },
+  { title: "Analytics & Data", value: 90, icon: "diamond" },
+  { title: "UI/UX Design", value: 80, icon: "layers" },
+  { title: "Web Design", value: 92, icon: "check" },
+  { title: "Wix Studio", value: 95, icon: "monitor" },
 ] as const;
 
 const tools = [
@@ -25,57 +27,54 @@ const tools = [
 ] as const;
 
 const workWithItems = [
-  "User-Centered Design",
-  "Agile Collaboration",
-  "Design Systems",
-  "Responsive Design",
-  "Accessibility (WCAG)",
-  "Clean & Scalable UI",
-  "Cross-Platform Design",
+  "Data-Driven Growth",
+  "Campaign Optimization",
+  "Performance Marketing",
+  "Full-Stack Development",
+  "Brand Storytelling",
+  "Market Research",
+  "ROI-Focused Strategies",
 ] as const;
 
 const strengths = [
   {
-    title: "Empathy First",
+    title: "ROI Focused",
     description:
-      "I understand users deeply and design around real needs.",
+      "I prioritize strategies that drive measurable growth and high return on investment.",
     image: "/Home/Skills%20and%20Tools/Empathy%20First.png",
   },
   {
     title: "Attention to Detail",
     description:
-      "I refine every pixel, spacing and interaction with care.",
+      "I ensure every campaign and line of code is optimized for peak performance.",
     image: "/Home/Skills%20and%20Tools/attention%20to%20detail.png",
   },
   {
-    title: "Problem Solver",
+    title: "Growth Mindset",
     description:
-      "I turn complex challenges into simple, effective solutions.",
+      "I refine data-driven tactics to scale brands and deliver measurable growth.",
     image: "/Home/Skills%20and%20Tools/creative%20problem%20solver.png",
   },
   {
-    title: "Team Player",
+    title: "Strategic Thinker",
     description:
-      "I work with teams to build products people love.",
+      "I align digital tactics with long-term business goals for success.",
     image: "/Home/Skills%20and%20Tools/collaborative%20mindset.png",
   },
 ] as const;
 
 const certifications = [
   {
-    title: "Google UX Design Professional Certificate",
-    source: "Coursera",
-    year: "2023",
+    title: "Certified Digital Marketer",
+    source: "DSOM, Dehradun",
+    year: "2024",
+    link: "https://dsom.in",
   },
   {
-    title: "Advanced UI/UX Design",
-    source: "DesignLab",
-    year: "2022",
-  },
-  {
-    title: "Webflow Certification",
-    source: "Webflow University",
-    year: "2023",
+    title: "Google Analytics Certified",
+    source: "Google",
+    year: "2024",
+    image: "https://i.ibb.co/FLSNcbkP/Whats-App-Image-2025-07-08-at-23-22-58-98b54edf.jpg",
   },
 ] as const;
 
@@ -189,26 +188,16 @@ function CoreSkillIcon({
           />
         </svg>
       );
-    case "grid":
+    case "check":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className}>
-          {[
-            [4, 4],
-            [12.2, 4],
-            [4, 12.2],
-            [12.2, 12.2],
-          ].map(([x, y]) => (
-            <rect
-              key={`${x}-${y}`}
-              x={x}
-              y={y}
-              width="7.8"
-              height="7.8"
-              rx="1.7"
-              className={common}
-              strokeWidth="1.6"
-            />
-          ))}
+          <path
+            d="M5 13l4 4L19 7"
+            className={common}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       );
     case "diamond":
@@ -420,7 +409,30 @@ function ArrowUpRightIcon({ className = "" }: IconProps) {
 }
 
 export function SkillsAndTools() {
+  const [selectedCert, setSelectedCert] = useState<string | null>(null);
+  const [lightboxVisible, setLightboxVisible] = useState(false);
+
+  const openLightbox = (image: string) => {
+    setSelectedCert(image);
+    setTimeout(() => setLightboxVisible(true), 10);
+  };
+
+  const closeLightbox = () => {
+    setLightboxVisible(false);
+    setTimeout(() => setSelectedCert(null), 300);
+  };
+
+  useEffect(() => {
+    if (selectedCert) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => { document.body.style.overflow = "unset"; };
+  }, [selectedCert]);
+
   return (
+    <>
     <section id="skills" className="relative overflow-hidden bg-[#0A0A0A] py-16 lg:py-20">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-tl from-[#622005] via-[#0A0A0A]/40 to-[#0A0A0A]" />
       <div className="pointer-events-none absolute left-[-10%] top-[14%] h-[360px] w-[360px] rounded-full bg-[#fb5209]/10 blur-[140px]" />
@@ -434,13 +446,13 @@ export function SkillsAndTools() {
             <h2 className="mt-6 text-[36px] font-semibold leading-[1.12] text-white">
               The Skills Behind
               <br />
-              <span className="text-[#fb5209]">Meaningful Designs.</span>
+              <span className="text-[#fb5209]">Successful Campaigns.</span>
             </h2>
 
             <p className="mt-5 max-w-[540px] text-[14px] leading-[1.7] text-white/70">
-              I combine creativity, technical knowledge and the right tools to
-              design digital experiences that are beautiful, functional and easy
-              to use.
+              I combine creativity, data analytics and the right tools to
+              build digital campaigns that are impactful, scalable and
+              result-driven.
             </p>
           </div>
         </div>
@@ -569,7 +581,7 @@ export function SkillsAndTools() {
         <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.85fr)_minmax(290px,0.95fr)] xl:grid-cols-[minmax(0,2.15fr)_360px]">
           <Frame className="h-full p-4 sm:p-5">
             <SectionBadge
-              title="Design Strengths"
+              title="Marketing Strengths"
               icon={<SparkIcon className="h-5 w-5" />}
             />
 
@@ -577,7 +589,7 @@ export function SkillsAndTools() {
               {strengths.map((strength) => (
                 <div
                   key={strength.title}
-                  className="flex aspect-square flex-col items-start rounded-[20px] border border-[#fb5209]/35 bg-[linear-gradient(180deg,rgba(251,82,9,0.08),rgba(251,82,9,0.03))] p-4 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]"
+                  className="flex h-full flex-col items-start rounded-[20px] border border-[#fb5209]/35 bg-[linear-gradient(180deg,rgba(251,82,9,0.08),rgba(251,82,9,0.03))] p-4 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]"
                 >
                   <div className="relative mx-auto h-[72px] w-[72px]">
                     <Image
@@ -609,20 +621,40 @@ export function SkillsAndTools() {
               {certifications.map((item) => (
                 <div
                   key={item.title}
-                  className="pb-1.5 last:pb-0"
+                  className="pb-3 last:pb-0"
                 >
-                  <div className="flex items-start gap-2">
-                    <span className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-[#fb5209]/75 text-[#fb5209]">
-                      <TinyCheckIcon className="h-3.5 w-3.5" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <h4 className="text-[13px] leading-[1.25] text-white">
-                        {item.title}
-                      </h4>
-                      <p className="mt-0.5 text-[11px] text-white/48">
-                        {item.source} &middot; {item.year}
-                      </p>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-start gap-2 min-w-0">
+                      <span className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-[#fb5209]/75 text-[#fb5209]">
+                        <TinyCheckIcon className="h-3.5 w-3.5" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <h4 className="text-[13px] leading-[1.25] text-white">
+                          {item.title}
+                        </h4>
+                        <p className="mt-0.5 text-[11px] text-white/48">
+                          {item.source} &middot; {item.year}
+                        </p>
+                      </div>
                     </div>
+                    
+                    {"link" in item ? (
+                      <a 
+                        href={item.link} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="flex-shrink-0 rounded-full border border-[#fb5209]/40 px-3 py-1 text-[10px] text-[#fb5209] hover:bg-[#fb5209]/10 transition-colors"
+                      >
+                        View
+                      </a>
+                    ) : "image" in item ? (
+                      <button 
+                        onClick={() => openLightbox(item.image)}
+                        className="flex-shrink-0 rounded-full border border-[#fb5209]/40 px-3 py-1 text-[10px] text-[#fb5209] hover:bg-[#fb5209]/10 transition-colors cursor-pointer"
+                      >
+                        View
+                      </button>
+                    ) : null}
                   </div>
                 </div>
               ))}
@@ -641,5 +673,39 @@ export function SkillsAndTools() {
         </div>
       </div>
     </section>
+
+      {/* Lightbox with smooth transitions */}
+      {selectedCert && (
+        <div 
+          className={`fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4 md:p-10 backdrop-blur-md transition-opacity duration-300 ${
+            lightboxVisible ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={closeLightbox}
+        >
+          <div 
+            className={`relative max-h-full max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 shadow-2xl transition-transform duration-300 ${
+              lightboxVisible ? "scale-100" : "scale-90"
+            }`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button 
+              className="absolute right-4 top-4 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-black/50 text-white backdrop-blur-md hover:bg-[#fb5209] hover:border-[#fb5209] transition-all"
+              onClick={closeLightbox}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+            <div className="flex items-center justify-center bg-white p-2">
+              <img 
+                src={selectedCert} 
+                alt="Certification" 
+                className="max-h-[85vh] w-auto max-w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

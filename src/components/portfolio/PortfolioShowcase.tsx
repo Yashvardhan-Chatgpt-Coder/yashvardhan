@@ -1,80 +1,285 @@
+"use client";
+
 import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const filters = [
   "All Projects",
-  "UI/UX Design",
-  "Web Design",
-  "Mobile App",
-  "Branding",
+  "Web Development",
+  "SMM",
+  "Graphic Designing",
+  "Video Editing",
 ] as const;
+type PortfolioFilter = (typeof filters)[number];
+const cloudinaryPortfolioTransform = "f_auto,q_auto:eco,c_fill,g_auto,w_640,h_426";
+const cloudinaryLightboxTransform = "f_auto,q_auto:good,c_fit,w_1920,h_1080";
 
 const projects = [
   {
-    title: "NexaBank",
-    category: "Mobile Banking App",
+    id: "paradise-yatra-web",
+    title: "paradiseyatra.com",
+    category: "Travel Company",
     description:
-      "A modern mobile banking experience focused on simplicity, security and seamless transactions.",
-    image: "/Home/Portfolio/Project-NexaBank.png",
+      "A warm, destination-led site that makes trip discovery and inquiries simple.",
+    type: "Web Development",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778308613/Paradise_Yatra_eapsja.jpg`,
+    url: "https://paradiseyatra.com",
   },
   {
-    title: "Analytics Dashboard",
-    category: "Web Application",
+    id: "voya-trail",
+    title: "voyatrail.com",
+    category: "Travel Company",
     description:
-      "A data analytics dashboard that helps businesses track performance and make data-driven decisions.",
-    image: "/Home/Portfolio/Project-Analytics.png",
+      "Itinerary-focused layout with clear navigation and fast booking paths.",
+    type: "Web Development",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778308613/Voya_Trail_phiuwb.jpg`,
+    url: "https://voyatrail.com",
   },
   {
-    title: "Foodie Express",
-    category: "Food Delivery App",
+    id: "grex-preschool",
+    title: "GRex PreSchool",
+    category: "Preschool Website",
     description:
-      "An intuitive food delivery app with real-time tracking, easy ordering and delightful UX.",
-    image: "/Home/Portfolio/Project-Foodie.png",
+      "A bright preschool website designed to introduce programs, build trust, and guide parent inquiries.",
+    type: "Web Development",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778308615/GRex_PreSchool_zo23im.png`,
+    url: "https://preschool-website-two.vercel.app/",
+  },
+  {
+    id: "rangrove-suite",
+    title: "suite.rangrove.com",
+    category: "Tech SaaS Company",
+    description:
+      "Product-first SaaS site with crisp messaging and conversion-ready sections.",
+    type: "Web Development",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778308613/Rangrove_Suite_k3puap.jpg`,
+    url: "https://suite.rangrove.com",
+  },
+  {
+    id: "rangrove-studio",
+    title: "Rangrove Studio",
+    category: "Digital Assets Platform",
+    description:
+      "A digital assets selling platform designed for easy discovery, previews, and fast purchases.",
+    type: "Web Development",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778308613/Rangrove_Studio_qzycmd.jpg`,
+    url: "https://studio.rangrove.com",
+  },
+  {
+    id: "tech-paradise-yatra",
+    title: "tech.paradiseyatra.com",
+    category: "CRM Software",
+    description:
+      "Feature-driven CRM pages with strong hierarchy and product clarity.",
+    type: "Web Development",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778308614/Tech_Paradise_Yatra_fxdrla.jpg`,
+    url: "https://tech.paradiseyatra.com",
+  },
+  {
+    id: "rangrove-news",
+    title: "news.rangrove.com",
+    category: "News Company",
+    description:
+      "Editorial layout built for readability, speed, and topic discovery.",
+    type: "Web Development",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778308613/Rangrove_News_rldsos.jpg`,
+    url: "https://news.rangrove.com",
+  },
+  {
+    id: "school-website",
+    title: "yashvardhanchauhan01.wixstudio.com/school",
+    category: "School Website",
+    description:
+      "A clean, welcoming school site with clear programs and admissions flow.",
+    type: "Web Development",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778308614/School_Website_oaj01x.jpg`,
+    url: "https://yashvardhanchauhan01.wixstudio.com/school",
+  },
+  {
+    id: "dhg-consultancy",
+    title: "dhgconsultancy.com",
+    category: "Hospitality Company",
+    description:
+      "Hospitality recruitment site focused on placing talent in foreign countries.",
+    type: "Web Development",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778308614/Dhg_Consultancy_zjg4hs.jpg`,
+    url: "https://direct-hire-global.netlify.app/",
+  },
+  {
+    id: "district-z-1",
+    title: "District Z Website Creatives",
+    category: "Graphic Designing",
+    description:
+      "Created visual website creatives for The District Z using Photoshop and AI-assisted design workflows.",
+    type: "Graphic Designing",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778309391/District_Z_1_wjwvqq.jpg`,
+    url: "",
+  },
+  {
+    id: "district-z-2",
+    title: "District Z Website Creatives",
+    category: "Graphic Designing",
+    description:
+      "Designed alternate visual creatives for The District Z with bold layouts, Photoshop edits, and AI-supported assets.",
+    type: "Graphic Designing",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778309390/District_Z_2_kgoe91.jpg`,
+    url: "",
+  },
+  {
+    id: "district-z-3",
+    title: "District Z Website Creatives",
+    category: "Graphic Designing",
+    description:
+      "Created additional District Z promotional website visuals focused on clean presentation and high-impact design.",
+    type: "Graphic Designing",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778309392/District_Z_3_s7w2dq.jpg`,
+    url: "",
+  },
+  {
+    id: "tech-banners",
+    title: "Tech Banners",
+    category: "Graphic Designing",
+    description:
+      "A set of tech-focused promotional banners for web templates, Shopify themes, and digital asset subscriptions.",
+    type: "Graphic Designing",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778309390/Tech_Banners_bv0w8t.jpg`,
+    url: "",
+  },
+  {
+    id: "paradise-yatra-creatives",
+    title: "Paradise Yatra Social Media Creatives",
+    category: "Graphic Designing",
+    description:
+      "Designed travel-focused social media creatives while working with Paradise Yatra as a digital marketing intern.",
+    type: "Graphic Designing",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778309390/Paradise_Yatra_puztgb.jpg`,
+    url: "",
+  },
+  {
+    id: "glowlane-skincare",
+    title: "Glowlane Skincare Social Posts",
+    category: "Graphic Designing",
+    description:
+      "Created skincare brand social media post concepts with polished visuals and product-led layouts.",
+    type: "Graphic Designing",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778309390/Glowlane_hyc9mf.jpg`,
+    url: "",
+  },
+  {
+    id: "brewglow-cafe",
+    title: "BrewGlow Cafe Social Posts",
+    category: "Graphic Designing",
+    description:
+      "Designed cafe social media post concepts focused on warm visuals, promotions, and brand recall.",
+    type: "Graphic Designing",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778309391/Brewglow_y2lnve.jpg`,
+    url: "",
+  },
+  {
+    id: "paradise-yatra-shorts",
+    title: "Paradise Yatra Shorts Thumbnails",
+    category: "Graphic Designing",
+    description:
+      "Designed eye-catching YouTube Shorts thumbnails for Paradise Yatra to boost click-through and engagement.",
+    type: "Graphic Designing",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778311981/Paradise_Yatra_Shorts_wtqpg0.jpg`,
+    url: "",
+  },
+  {
+    id: "paradise-yatra-smm",
+    title: "Paradise Yatra",
+    category: "Travel Company",
+    description:
+      "Spearheaded YouTube channel growth, achieving immense scale and engagement within 7 months.",
+    type: "SMM",
+    image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778309713/Paradise_Yatra_y0tlts.png`,
+    url: "",
+  },
+  {
+    id: "goa-promo-vlog",
+    title: "AI Generated Promotional Vlog",
+    category: "Video Editing",
+    description:
+      "Fully AI generated super realistic promotional Goa vlog.",
+    type: "Video Editing",
+    image: "https://img.youtube.com/vi/bsG3IIOIuy4/maxresdefault.jpg",
+    url: "https://www.youtube.com/embed/bsG3IIOIuy4",
+  },
+  {
+    id: "we-are-hiring-reel",
+    title: "We Are Hiring Reel",
+    category: "Video Editing",
+    description:
+      "A dynamic hiring reel created for a travel company to attract talent through engaging short-form video.",
+    type: "Video Editing",
+    image: "https://img.youtube.com/vi/Y3RzsJ_ilH8/maxresdefault.jpg",
+    url: "https://www.youtube.com/embed/Y3RzsJ_ilH8",
+  },
+  {
+    id: "india-then-vs-now",
+    title: "India Then vs Now",
+    category: "Video Editing",
+    description:
+      "A visually striking short comparing 4 Indian places that changed completely over time.",
+    type: "Video Editing",
+    image: "https://img.youtube.com/vi/ODtF7sq6BSA/maxresdefault.jpg",
+    url: "https://www.youtube.com/embed/ODtF7sq6BSA",
+  },
+  {
+    id: "gamerfleet-edit",
+    title: "Gamerfleet Lost A Friend",
+    category: "Video Editing",
+    description:
+      "An emotional short-form edit capturing a heartfelt moment from Gamerfleet's stream.",
+    type: "Video Editing",
+    image: "https://img.youtube.com/vi/-jKDdVjIE_I/maxresdefault.jpg",
+    url: "https://www.youtube.com/embed/-jKDdVjIE_I",
   },
 ] as const;
 
 const projectHighlights = [
-  "User-centered design approach",
-  "Clean, modern & intuitive interfaces",
-  "Pixel-perfect & responsive designs",
-  "Focused on usability & accessibility",
+  "End-to-end Full-Stack Web Development",
+  "AI-Enhanced Cinematic Video Editing",
+  "Strategic Social Media Channel Growth",
+  "High-Impact Digital Brand Design",
 ] as const;
 
 const byTheNumbers = [
-  { value: "25+", label: "Projects", sublabel: "Completed" },
-  { value: "15+", label: "Happy", sublabel: "Clients" },
-  { value: "40+", label: "Screens", sublabel: "Designed" },
+  { value: "15+", label: "Projects", sublabel: "Completed" },
+  { value: "5+", label: "Happy", sublabel: "Clients" },
+  { value: "1+", label: "Years", sublabel: "Experience" },
   { value: "98%", label: "Client", sublabel: "Satisfaction" },
 ] as const;
 
 const processSteps = [
   {
-    title: "1. Discover",
-    description: "Understand user needs and business goals.",
+    title: "1. Audit & Research",
+    description: "Analyzing market trends, audits, and competitor benchmarking.",
     icon: "discover",
   },
   {
-    title: "2. Define",
-    description: "Define problems and opportunities.",
+    title: "2. Strategy & Targeting",
+    description: "Setting KPIs, audience segments, and conversion funnels.",
     icon: "define",
   },
   {
-    title: "3. Design",
-    description: "Ideate, wireframe and create visuals.",
+    title: "3. Content & Creative",
+    description: "Crafting compelling copy and high-impact campaign assets.",
     icon: "design",
   },
   {
-    title: "4. Prototype",
-    description: "Build interactive prototypes.",
+    title: "4. Campaign Launch",
+    description: "Setting up tracking and launching across digital channels.",
     icon: "prototype",
   },
   {
-    title: "5. Test",
-    description: "Validate with users and iterate.",
+    title: "5. Analyze & Test",
+    description: "A/B testing and analyzing performance metrics for ROI.",
     icon: "test",
   },
   {
-    title: "6. Deliver",
-    description: "Deliver pixel-perfect, ready-to-build designs.",
+    title: "6. Scale & Optimize",
+    description: "Scaling winning campaigns and refining for maximum growth.",
     icon: "deliver",
   },
 ] as const;
@@ -96,6 +301,38 @@ function ArrowUpRightIcon({ className = "" }: IconProps) {
     >
       <path d="M7 17 17 7" />
       <path d="M8 7h9v9" />
+    </svg>
+  );
+}
+
+function ChevronLeftIcon({ className = "" }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="m15 18-6-6 6-6" />
+    </svg>
+  );
+}
+
+function ChevronRightIcon({ className = "" }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="m9 18 6-6-6-6" />
     </svg>
   );
 }
@@ -301,6 +538,119 @@ function StepIcon({
 }
 
 export function PortfolioShowcase() {
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [activeFilter, setActiveFilter] =
+    useState<PortfolioFilter>("All Projects");
+  const [canScrollPrevious, setCanScrollPrevious] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(true);
+  const [lightboxContent, setLightboxContent] = useState<
+    { type: "image"; src: string } | { type: "video"; embedUrl: string } | null
+  >(null);
+  const [lightboxVisible, setLightboxVisible] = useState(false);
+  const filteredProjects =
+    activeFilter === "All Projects"
+      ? projects
+      : projects.filter((project) => project.type === activeFilter);
+
+  function updateScrollButtons() {
+    const carousel = carouselRef.current;
+
+    if (!carousel) {
+      return;
+    }
+
+    const maxScrollLeft = carousel.scrollWidth - carousel.clientWidth;
+
+    if (maxScrollLeft <= 2) {
+      setCanScrollPrevious(false);
+      setCanScrollNext(false);
+      return;
+    }
+
+    setCanScrollPrevious(carousel.scrollLeft > 2);
+    setCanScrollNext(carousel.scrollLeft < maxScrollLeft - 2);
+  }
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+
+    if (!carousel) {
+      return;
+    }
+
+    updateScrollButtons();
+    carousel.addEventListener("scroll", updateScrollButtons, { passive: true });
+    window.addEventListener("resize", updateScrollButtons);
+
+    return () => {
+      carousel.removeEventListener("scroll", updateScrollButtons);
+      window.removeEventListener("resize", updateScrollButtons);
+    };
+  }, [filteredProjects.length]);
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+
+    if (!carousel) {
+      return;
+    }
+
+    carousel.scrollTo({ left: 0, behavior: "smooth" });
+    window.requestAnimationFrame(updateScrollButtons);
+  }, [activeFilter]);
+
+  function scrollCarousel(direction: "previous" | "next") {
+    const carousel = carouselRef.current;
+
+    if (!carousel) {
+      return;
+    }
+
+    const firstCard = carousel.firstElementChild as HTMLElement | null;
+    const gap = Number.parseFloat(window.getComputedStyle(carousel).columnGap);
+    const scrollAmount = firstCard
+      ? firstCard.getBoundingClientRect().width + gap
+      : carousel.clientWidth;
+
+    carousel.scrollBy({
+      left: direction === "next" ? scrollAmount : -scrollAmount,
+      behavior: "smooth",
+    });
+  }
+
+  function openLightbox(thumbUrl: string) {
+    const fullUrl = thumbUrl.replace(cloudinaryPortfolioTransform, cloudinaryLightboxTransform);
+    setLightboxContent({ type: "image", src: fullUrl });
+    requestAnimationFrame(() => setLightboxVisible(true));
+    document.body.style.overflow = "hidden";
+  }
+
+  function openVideoLightbox(embedUrl: string) {
+    setLightboxContent({ type: "video", embedUrl });
+    requestAnimationFrame(() => setLightboxVisible(true));
+    document.body.style.overflow = "hidden";
+  }
+
+  const closeLightbox = useCallback(() => {
+    setLightboxVisible(false);
+    setTimeout(() => {
+      setLightboxContent(null);
+      document.body.style.overflow = "";
+    }, 300);
+  }, []);
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape" && lightboxContent) closeLightbox();
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxContent, closeLightbox]);
+
+  function isYouTubeUrl(url: string) {
+    return url.includes("youtube.com/embed");
+  }
+
   return (
     <section
       id="portfolio"
@@ -329,28 +679,29 @@ export function PortfolioShowcase() {
             <div className="mt-6 flex flex-col gap-7 lg:flex-row lg:items-start lg:justify-between">
               <div className="max-w-[600px]">
                 <h2 className="text-[36px] font-semibold leading-[1.12] text-white">
-                  Designing Impactful
+                  Driving Impactful
                   <br />
-                  Digital <span className="text-[#fb5209]">Experiences.</span>
+                  Digital <span className="text-[#fb5209]">Marketing.</span>
                 </h2>
                 <p className="mt-5 max-w-[560px] text-[15px] leading-[1.7] text-white/70 lg:text-[16px]">
                   Here are some of the selected projects where I solved problems,
-                  created value and delivered great user experiences.
+                  created value and drove exceptional marketing results.
                 </p>
               </div>
 
             </div>
 
-            <div className="mt-9 max-w-[640px] overflow-x-auto">
-              <div className="inline-flex h-[46px] min-w-max items-center gap-1 rounded-full border border-white/30 bg-[#111111]/80 px-2 backdrop-blur-md">
-                {filters.map((filter, index) => (
+            <div className="mt-9 max-w-[760px]">
+              <div className="inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-[24px] border border-white/30 bg-[#111111]/80 px-2 py-2 backdrop-blur-md">
+                {filters.map((filter) => (
                   <button
                     key={filter}
                     type="button"
-                    className={`rounded-full px-5 py-2 text-[13px] transition-colors ${
-                      index === 0
+                    onClick={() => setActiveFilter(filter)}
+                    className={`w-fit cursor-pointer rounded-full px-4 py-2 text-[12px] transition-colors sm:px-5 sm:text-[13px] ${
+                      activeFilter === filter
                         ? "bg-[#fb5209] font-semibold text-white"
-                        : "text-[#EAEAEA]"
+                        : "text-[#EAEAEA] hover:bg-white/10"
                     }`}
                   >
                     {filter}
@@ -360,45 +711,141 @@ export function PortfolioShowcase() {
             </div>
 
             <div className="mt-5 grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_300px]">
-              <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
-                {projects.map((project) => (
+              <div>
+                <div
+                  ref={carouselRef}
+                  className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  aria-label="Portfolio projects carousel"
+                >
+                {filteredProjects.length > 0 ? (
+                  filteredProjects.map((project) => (
                   <article
-                    key={project.title}
-                    className="flex flex-col overflow-hidden self-start rounded-[28px] border border-white/14 bg-[linear-gradient(180deg,rgba(255,255,255,0.015),rgba(251,82,9,0.06))]"
+                    key={project.id}
+                    className="group flex min-w-[calc(100%-8px)] max-w-[calc(100%-8px)] snap-start flex-col overflow-hidden rounded-[28px] border border-white/14 bg-[linear-gradient(180deg,rgba(255,255,255,0.015),rgba(251,82,9,0.06))] sm:min-w-[calc(50%-10px)] sm:max-w-[calc(50%-10px)] xl:min-w-[calc(33.333%-14px)] xl:max-w-[calc(33.333%-14px)]"
                   >
-                    <div className="relative aspect-[307/204] overflow-hidden border-b border-white/12 bg-black/20">
-                      <Image
-                        src={project.image}
-                        alt={`${project.title} preview`}
-                        fill
-                        className="object-cover"
-                        sizes="(min-width: 1280px) 21vw, (min-width: 1024px) 31vw, 100vw"
-                      />
-                      <div className="absolute bottom-0 left-0 h-[58px] w-[64px] bg-[linear-gradient(135deg,rgba(8,8,8,0.95)_0%,rgba(16,8,4,0.92)_55%,rgba(30,12,4,0.15)_100%)]" />
-                    </div>
+                    {project.image ? (
+                      project.url && !isYouTubeUrl(project.url) ? (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="relative block aspect-[307/204] overflow-hidden border-b border-white/12 bg-black/20"
+                          aria-label={`Open ${project.title}`}
+                        >
+                          <Image
+                            src={project.image}
+                            alt={`${project.title} preview`}
+                            fill
+                            className="object-cover"
+                            sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, calc(100vw - 48px)"
+                          />
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            isYouTubeUrl(project.url)
+                              ? openVideoLightbox(project.url)
+                              : openLightbox(project.image)
+                          }
+                          className="relative block aspect-[307/204] w-full cursor-pointer overflow-hidden border-b border-white/12 bg-black/20"
+                          aria-label={`View ${project.title} full size`}
+                        >
+                          <Image
+                            src={project.image}
+                            alt={`${project.title} preview`}
+                            fill
+                            className="object-cover transition-transform duration-300 hover:scale-105"
+                            sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, calc(100vw - 48px)"
+                          />
+                        </button>
+                      )
+                    ) : (
+                      <div className="flex aspect-[307/204] items-center justify-center border-b border-white/12 bg-[linear-gradient(135deg,rgba(251,82,9,0.16),rgba(255,255,255,0.035))] px-5 text-center">
+                        <span className="text-[12px] font-medium uppercase tracking-[0.18em] text-white/45">
+                          Image Coming Soon
+                        </span>
+                      </div>
+                    )}
 
-                    <div className="flex flex-col px-4 pb-4 pt-3.5">
-                      <h3 className="text-[17px] font-medium leading-[1.2] text-white">
+                    <div className="flex flex-1 flex-col px-4 pb-4 pt-3.5">
+                      <h3 className="truncate text-[17px] font-medium leading-[1.2] text-white" title={project.title}>
                         {project.title}
                       </h3>
                       <p className="mt-1 text-[12.5px] font-medium text-[#fb5209]">
                         {project.category}
                       </p>
-                      <p className="mt-3 text-[11.5px] font-normal leading-[1.7] text-white/68">
+                      <p className="mt-3 line-clamp-3 min-h-[58px] text-[11.5px] font-normal leading-[1.7] text-white/68">
                         {project.description}
                       </p>
-                      <button
-                        type="button"
-                        className="mt-3.5 flex w-fit items-center gap-2.5 text-[12.5px] font-medium text-[#fb5209]"
-                      >
-                        View Case Study
-                        <span className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-white/18 text-[#fb5209]">
-                          <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                        </span>
-                      </button>
+                      {project.url && !isYouTubeUrl(project.url) ? (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-auto flex w-fit items-center gap-2.5 pt-3.5 text-[12.5px] font-medium text-[#fb5209]"
+                        >
+                          View Website
+                          <span className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-white/18 text-[#fb5209] transition-colors group-hover:border-[#fb5209] group-hover:bg-[#fb5209] group-hover:text-white">
+                            <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                          </span>
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            isYouTubeUrl(project.url)
+                              ? openVideoLightbox(project.url)
+                              : project.image && openLightbox(project.image)
+                          }
+                          className="mt-auto flex w-fit cursor-pointer items-center gap-2.5 pt-3.5 text-[12.5px] font-medium text-[#fb5209]"
+                        >
+                          {isYouTubeUrl(project.url) ? "Watch Video" : "View Showcase"}
+                          <span className="flex h-8.5 w-8.5 items-center justify-center rounded-full border border-white/18 text-[#fb5209] transition-colors group-hover:border-[#fb5209] group-hover:bg-[#fb5209] group-hover:text-white">
+                            <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                          </span>
+                        </button>
+                      )}
                     </div>
                   </article>
-                ))}
+                  ))
+                ) : (
+                  <div className="flex min-h-[360px] min-w-full items-center justify-center rounded-[28px] border border-white/14 bg-[linear-gradient(180deg,rgba(255,255,255,0.015),rgba(251,82,9,0.06))] px-6 text-center">
+                    <p className="max-w-[300px] text-[14px] leading-[1.7] text-white/68">
+                      No {activeFilter} projects added yet.
+                    </p>
+                  </div>
+                )}
+                </div>
+
+                <div className="mt-4 flex items-center justify-between">
+                  <button
+                    type="button"
+                    aria-label="Show previous portfolio projects"
+                    onClick={() => scrollCarousel("previous")}
+                    disabled={!canScrollPrevious}
+                    className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+                      canScrollPrevious
+                        ? "cursor-pointer border-[#fb5209] bg-[#fb5209] text-white hover:bg-[#ff6a2a]"
+                        : "cursor-default border-white/18 bg-transparent text-white/45"
+                    }`}
+                  >
+                    <ChevronLeftIcon className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Show next portfolio projects"
+                    onClick={() => scrollCarousel("next")}
+                    disabled={!canScrollNext}
+                    className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+                      canScrollNext
+                        ? "cursor-pointer border-[#fb5209] bg-[#fb5209] text-white hover:bg-[#ff6a2a]"
+                        : "cursor-default border-white/18 bg-transparent text-white/45"
+                    }`}
+                  >
+                    <ChevronRightIcon className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
               <div className="flex flex-col gap-4 self-start xl:-mt-[74px]">
@@ -500,6 +947,60 @@ export function PortfolioShowcase() {
           </div>
         </div>
       </div>
+
+      {lightboxContent && (
+        <div
+          className={`fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-md transition-opacity duration-300 ${
+            lightboxVisible ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={closeLightbox}
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxContent.type === "video" ? "Video lightbox" : "Image lightbox"}
+        >
+          <button
+            type="button"
+            onClick={closeLightbox}
+            className="absolute right-5 top-5 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition-colors hover:border-[#fb5209] hover:bg-[#fb5209]"
+            aria-label="Close lightbox"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+          <div
+            className={`relative transition-transform duration-300 ${
+              lightboxVisible ? "scale-100" : "scale-90"
+            } ${
+              lightboxContent.type === "video"
+                ? "aspect-video w-[90vw] max-w-[1100px]"
+                : "max-h-[90vh] max-w-[90vw]"
+            }`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {lightboxContent.type === "image" ? (
+              <Image
+                src={lightboxContent.src}
+                alt="Full size preview"
+                width={1920}
+                height={1080}
+                className="h-auto max-h-[90vh] w-auto max-w-[90vw] rounded-lg object-contain"
+                priority
+              />
+            ) : (
+              <iframe
+                src={lightboxContent.embedUrl}
+                title="Video player"
+                className="h-full w-full rounded-lg"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            )}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

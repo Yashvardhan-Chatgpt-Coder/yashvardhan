@@ -23,7 +23,8 @@ export function About() {
             <div className="relative flex flex-col pt-10 min-h-[500px]">
 
               {/* Avatar Box - Slightly Larger */}
-              <div className="absolute left-[-175px] bottom-0 w-[620px] h-[840px] pointer-events-none z-0 opacity-90">
+              {/* Avatar Box - Hidden on very small screens to avoid overlap, shifted for desktop */}
+              <div className="absolute left-[-175px] bottom-0 hidden w-[620px] h-[840px] pointer-events-none z-0 opacity-90 lg:block">
                 <div className="absolute inset-0">
                   <Image
                     src={assets.aboutMockup}
@@ -36,20 +37,20 @@ export function About() {
               </div>
 
               {/* Intro Content - Shifted more right */}
-              <div className="relative z-10 flex flex-col pl-52 lg:pl-64">
+              <div className="relative z-10 flex flex-col items-center text-center lg:items-start lg:text-left lg:pl-64">
                 <div className="mb-4 inline-flex items-center rounded-full border border-[#fb5209] px-4 py-1.5 text-[12px] text-[#fb5209] w-fit">
                   About Me
                 </div>
                 <h2 className="mb-4 text-[28px] md:text-[36px] font-semibold leading-[1.2] text-white">
-                  Crafting Experiences,<br />
-                  <span className="text-[#fb5209]">One Pixel at a Time.</span>
+                  Driving Real Growth,<br />
+                  <span className="text-[#fb5209]">One Strategy at a Time.</span>
                 </h2>
                 <p className="mb-8 text-[14px] leading-relaxed text-white/70 max-w-md">
-                  I&apos;m Yashvardhan, a Digital Marketer and Designer who loves turning complex ideas into simple, beautiful and intuitive experiences.
+                  I&apos;m Yashvardhan, a Digital Marketer and Web Developer who helps brands grow through data-driven strategies, compelling content, and high-converting digital experiences.
                 </p>
 
                 {/* Stats Grid - Aligned Right */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 md:grid-cols-4 w-full -mt-6">
                   <div className="hidden md:block"></div> {/* Spacer to push cards right */}
                   {/* Card 1 */}
                   <div className="flex flex-col items-center justify-center rounded-[16px] border border-white/12 bg-transparent p-4 text-center">
@@ -60,7 +61,7 @@ export function About() {
                       height={58}
                       className="mb-2 h-[58px] w-[58px] object-contain drop-shadow-md"
                     />
-                    <h4 className="mb-1 text-[22px] font-semibold leading-none text-[#fb5209]">3+</h4>
+                    <h4 className="mb-1 text-[22px] font-semibold leading-none text-[#fb5209]">1+</h4>
                     <p className="text-[11px] leading-tight text-white/60">Years of<br />Experience</p>
                   </div>
                   {/* Card 2 */}
@@ -72,7 +73,7 @@ export function About() {
                       height={58}
                       className="mb-2 h-[58px] w-[58px] object-contain drop-shadow-md"
                     />
-                    <h4 className="mb-1 text-[22px] font-semibold leading-none text-[#fb5209]">25+</h4>
+                    <h4 className="mb-1 text-[22px] font-semibold leading-none text-[#fb5209]">15+</h4>
                     <p className="text-[11px] leading-tight text-white/60">Projects<br />Completed</p>
                   </div>
                   {/* Card 3 */}
@@ -84,7 +85,7 @@ export function About() {
                       height={58}
                       className="mb-2 h-[58px] w-[58px] object-contain drop-shadow-md"
                     />
-                    <h4 className="mb-1 text-[22px] font-semibold leading-none text-[#fb5209]">15+</h4>
+                    <h4 className="mb-1 text-[22px] font-semibold leading-none text-[#fb5209]">5+</h4>
                     <p className="text-[11px] leading-tight text-white/60">Happy<br />Clients</p>
                   </div>
                 </div>
@@ -107,46 +108,40 @@ export function About() {
                 </div>
 
                 <div className="flex flex-wrap gap-4">
-                  {/* Figma Icon */}
+                  {/* Photoshop */}
                   <div className="flex flex-col items-center gap-2">
-                    <div className="w-11 h-11 rounded-xl bg-[#2C2D33] border border-white/5 flex items-center justify-center">
-                      <svg width="20" height="30" viewBox="0 0 38 57" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19 28.5C24.2467 28.5 28.5 24.2467 28.5 19C28.5 13.7533 24.2467 9.5 19 9.5H9.5V28.5H19Z" fill="#F24E1E" />
-                        <path d="M9.5 28.5C4.25329 28.5 0 24.2467 0 19C0 13.7533 4.25329 9.5 9.5 9.5H19V28.5H9.5Z" fill="#FF7262" />
-                        <path d="M19 47.5C24.2467 47.5 28.5 43.2467 28.5 38C28.5 32.7533 24.2467 28.5 19 28.5H9.5V47.5H19Z" fill="#1ABCFE" />
-                        <path d="M9.5 47.5C4.25329 47.5 0 43.2467 0 38C0 32.7533 4.25329 28.5 9.5 28.5H19V47.5H9.5Z" fill="#0ACF83" />
-                        <path d="M9.5 57C14.7467 57 19 52.7467 19 47.5V38H9.5C4.25329 38 0 42.2533 0 47.5C0 52.7467 4.25329 57 9.5 57Z" fill="#A259FF" />
-                      </svg>
-                    </div>
-                    <span className="text-[11px] text-white/70">Figma</span>
-                  </div>
-                  {/* Adobe XD Icon */}
-                  <div className="flex flex-col items-center gap-2">
-                    <div className="w-11 h-11 rounded-xl bg-[#470137] border border-[#ff61f6]/30 flex items-center justify-center">
-                      <span className="text-[#FF61F6] font-bold text-[14px]">Xd</span>
-                    </div>
-                    <span className="text-[11px] text-white/70">Adobe XD</span>
-                  </div>
-                  {/* Photoshop Icon */}
-                  <div className="flex flex-col items-center gap-2">
-                    <div className="w-11 h-11 rounded-xl bg-[#001E36] border border-[#31A8FF]/30 flex items-center justify-center">
-                      <span className="text-[#31A8FF] font-bold text-[14px]">Ps</span>
+                    <div className="w-11 h-11 rounded-xl bg-[#1a1a1a] border border-white/10 flex items-center justify-center">
+                      <Image src="/Home/Skills%20and%20Tools/Photoshop.png" alt="Photoshop" width={24} height={24} className="object-contain" />
                     </div>
                     <span className="text-[11px] text-white/70">Photoshop</span>
                   </div>
-                  {/* Illustrator Icon */}
+                  {/* Meta */}
                   <div className="flex flex-col items-center gap-2">
-                    <div className="w-11 h-11 rounded-xl bg-[#330000] border border-[#FF9A00]/30 flex items-center justify-center">
-                      <span className="text-[#FF9A00] font-bold text-[14px]">Ai</span>
+                    <div className="w-11 h-11 rounded-xl bg-[#1a1a1a] border border-white/10 flex items-center justify-center">
+                      <Image src="/Home/Skills%20and%20Tools/Meta.png" alt="Meta" width={24} height={24} className="object-contain" />
                     </div>
-                    <span className="text-[11px] text-white/70">Illustrator</span>
+                    <span className="text-[11px] text-white/70">Meta</span>
                   </div>
-                  {/* InDesign Icon */}
+                  {/* Analytics */}
                   <div className="flex flex-col items-center gap-2">
-                    <div className="w-11 h-11 rounded-xl bg-[#4A0024] border border-[#FF3366]/30 flex items-center justify-center">
-                      <span className="text-[#FF3366] font-bold text-[14px]">Id</span>
+                    <div className="w-11 h-11 rounded-xl bg-[#1a1a1a] border border-white/10 flex items-center justify-center">
+                      <Image src="/Home/Skills%20and%20Tools/Google%20Analytics.png" alt="Analytics" width={24} height={24} className="object-contain" />
                     </div>
-                    <span className="text-[11px] text-white/70">InDesign</span>
+                    <span className="text-[11px] text-white/70">Analytics</span>
+                  </div>
+                  {/* Premiere Pro */}
+                  <div className="flex flex-col items-center gap-2">
+                    <div className="w-11 h-11 rounded-xl bg-[#1a1a1a] border border-white/10 flex items-center justify-center">
+                      <Image src="/Home/Skills%20and%20Tools/Adobe%20Premiere%20Pro.png" alt="Premiere Pro" width={24} height={24} className="object-contain" />
+                    </div>
+                    <span className="text-[11px] text-white/70">Premiere</span>
+                  </div>
+                  {/* ChatGPT */}
+                  <div className="flex flex-col items-center gap-2">
+                    <div className="w-11 h-11 rounded-xl bg-[#1a1a1a] border border-white/10 flex items-center justify-center">
+                      <Image src="/Home/Skills%20and%20Tools/Chat%20GPT.png" alt="ChatGPT" width={24} height={24} className="object-contain" />
+                    </div>
+                    <span className="text-[11px] text-white/70">ChatGPT</span>
                   </div>
                 </div>
               </div>
@@ -217,20 +212,20 @@ export function About() {
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
                 <div className="flex items-center gap-2.5">
-                  <svg className="flex-shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb5209" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6" /><path d="M10 22h4" /><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1.5.8 2.65 1.5 3.5.76.76 1.23 1.52 1.41 2.5" /><path d="M12 2v2" /></svg>
-                  <p className="text-[11px] leading-[1.45] text-white/85">Solving real<br />user problems</p>
+                  <svg className="flex-shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb5209" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" /></svg>
+                  <p className="text-[11px] leading-[1.45] text-white/85">Scaling brands &<br />driving growth</p>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <svg className="flex-shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb5209" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z" /><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" /><path d="M2 2l7.586 7.586" /><circle cx="11" cy="11" r="2" /></svg>
-                  <p className="text-[11px] leading-[1.45] text-white/85">Clean & functional<br />design</p>
+                  <svg className="flex-shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb5209" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+                  <p className="text-[11px] leading-[1.45] text-white/85">Engaging content &<br />digital storytelling</p>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <svg className="flex-shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb5209" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
                   <p className="text-[11px] leading-[1.45] text-white/85">Learning new tools<br />& technologies</p>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <svg className="flex-shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb5209" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>
-                  <p className="text-[11px] leading-[1.45] text-white/85">Collaboration<br />through design</p>
+                  <svg className="flex-shrink-0" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb5209" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
+                  <p className="text-[11px] leading-[1.45] text-white/85">Data-driven ROI<br />optimization</p>
                 </div>
               </div>
             </div>
@@ -257,34 +252,35 @@ export function About() {
                     <div className="relative z-10 mt-[4px] h-[14px] w-[14px] rounded-full bg-[#fb5209]" />
                   </div>
                   <div className="mb-6 flex-1">
-                    <h4 className="mb-1 text-[#fb5209] text-[14px] font-medium">Bachelor of Design (B.Des)</h4>
-                    <p className="text-white/80 text-[12px]">IDC School of Design, IIT Bombay</p>
-                    <p className="mt-1 text-white/40 text-[11px]">2019 - 2023</p>
+                    <h4 className="mb-1 text-[#fb5209] text-[14px] font-medium">Bachelor of Commerce (B.Com)</h4>
+                    <p className="text-white/80 text-[12px]">D. A. V. P. G. College, Dehradun</p>
+                    <p className="mt-1 text-white/40 text-[11px]">2023 - 2026 (Pursuing)</p>
                   </div>
                 </div>
                 {/* Item 2 */}
                 <div className="flex gap-4">
                   <div className="relative flex w-6 justify-center">
-                    <div className="absolute left-1/2 top-[10px] bottom-[-24px] w-px -translate-x-1/2 bg-[#8c3c10]" />
+
                     <div className="relative z-10 mt-[4px] h-[14px] w-[14px] rounded-full bg-[#fb5209]" />
                   </div>
                   <div className="mb-6 flex-1">
-                    <h4 className="mb-1 text-[#fb5209] text-[14px] font-medium">Higher Secondary (12th)</h4>
-                    <p className="text-white/80 text-[12px]">HSC Board, Science Stream</p>
-                    <p className="mt-1 text-white/40 text-[11px]">2017 - 2019</p>
+                    <h4 className="mb-1 text-[#fb5209] text-[14px] font-medium">High School (12th)</h4>
+                    <p className="text-white/80 text-[12px]">Fylfot Public School, Dehradun</p>
+                    <p className="text-white/60 text-[10.5px] mt-0.5">Commerce (Accountancy, Business Studies, Economics)</p>
+                    <p className="mt-1 text-white/40 text-[11px]">Completed in 2023</p>
                   </div>
                 </div>
-                {/* Item 3 */}
-                <div className="flex gap-4">
-                  <div className="relative flex w-6 justify-center">
-                    <div className="relative z-10 mt-[4px] h-[14px] w-[14px] rounded-full bg-[#fb5209]" />
-                  </div>
-                  <div className="flex-1">
-                    <h4 className="mb-1 text-[#fb5209] text-[14px] font-medium">Secondary (10th)</h4>
-                    <p className="text-white/80 text-[12px]">SSC Board</p>
-                    <p className="mt-1 text-white/40 text-[11px]">2016 - 2017</p>
-                  </div>
-                </div>
+
+
+
+
+
+
+
+
+
+
+
               </div>
             </div>
 
@@ -306,12 +302,12 @@ export function About() {
                   </div>
                   <div className="mb-6 flex-1">
                     <div className="mb-1 flex items-start justify-between">
-                      <h4 className="pr-2 text-[#fb5209] text-[14px] font-medium">UI/UX Designer</h4>
-                      <span className="mt-0.5 whitespace-nowrap text-white/40 text-[10px]">Jan 2023 - Present</span>
+                      <h4 className="pr-2 text-[#fb5209] text-[14px] font-medium">Digital Marketing Executive</h4>
+                      <span className="mt-0.5 whitespace-nowrap text-white/40 text-[10px]">July 2025 - March 2026</span>
                     </div>
-                    <p className="mb-2 text-white/80 text-[12px]">Pixelcraft Solutions</p>
+                    <p className="mb-2 text-white/80 text-[12px]">Paradise Yatra, Dehradun</p>
                     <p className="text-[#EAEAEA]/60 text-[11.5px] leading-relaxed">
-                      Designing user-centric digital products for web and mobile platforms. Collaborate with cross-functional teams to deliver intuitive experiences.
+                      Managing and executing digital marketing strategies to enhance brand presence and engagement.
                     </p>
                   </div>
                 </div>
@@ -324,12 +320,12 @@ export function About() {
                   </div>
                   <div className="mb-6 flex-1">
                     <div className="mb-1 flex items-start justify-between">
-                      <h4 className="pr-2 text-[#fb5209] text-[14px] font-medium">Junior UI/UX Designer</h4>
-                      <span className="mt-0.5 whitespace-nowrap text-white/40 text-[10px]">Jun 2021 - Dec 2022</span>
+                      <h4 className="pr-2 text-[#fb5209] text-[14px] font-medium">Customer Care Executive</h4>
+                      <span className="mt-0.5 whitespace-nowrap text-white/40 text-[10px]">June 2024 - Nov 2024</span>
                     </div>
-                    <p className="mb-2 text-white/80 text-[12px]">Design Studio X</p>
+                    <p className="mb-2 text-white/80 text-[12px]">Ienergizer, Dehradun</p>
                     <p className="text-[#EAEAEA]/60 text-[11.5px] leading-relaxed">
-                      Worked on various UI projects, created wireframes, prototypes and high-fidelity designs.
+                      Responding to calls immediately and providing on call solutions to the customers.
                     </p>
                   </div>
                 </div>
@@ -341,16 +337,15 @@ export function About() {
                   </div>
                   <div className="flex-1">
                     <div className="mb-1 flex items-start justify-between">
-                      <h4 className="pr-2 text-[#fb5209] text-[14px] font-medium">UI Design Intern</h4>
-                      <span className="mt-0.5 whitespace-nowrap text-white/40 text-[10px]">Jan 2021 - May 2021</span>
+                      <h4 className="pr-2 text-[#fb5209] text-[14px] font-medium">Accounts Intern</h4>
+                      <span className="mt-0.5 whitespace-nowrap text-white/40 text-[10px]">Nov 2023 - April 2024</span>
                     </div>
-                    <p className="mb-2 text-white/80 text-[12px]">Creative Hive</p>
+                    <p className="mb-2 text-white/80 text-[12px]">C. A. Siddhartha Bhardwaj & Associates</p>
                     <p className="text-[#EAEAEA]/60 text-[11.5px] leading-relaxed">
-                      Assisted in UI design, user research and prototyping for web applications.
+                      Filing GST returns and other tax returns.
                     </p>
                   </div>
                 </div>
-
               </div>
             </div>
 

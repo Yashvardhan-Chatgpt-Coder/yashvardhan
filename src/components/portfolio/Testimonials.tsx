@@ -4,29 +4,29 @@ import type { ReactNode } from "react";
 const reviews = [
   {
     quote:
-      "Dhyey has an incredible eye for detail and a deep understanding of user behavior. He transformed our ideas into a beautiful and user-friendly product.",
-    name: "Sarah Johnson",
-    role: "Product Manager",
-    company: "NexaBank",
-    initials: "SJ",
+      "Yashvardhan is a dedicated professional with exceptional communication. He is a quick learner who adapts to challenges, consistently delivering high-quality results.",
+    name: "Shikhar Rana",
+    role: "Trainer",
+    company: "Ienergizer",
+    initials: "SR",
     tone: "from-[#f7d6c9] via-[#b26f4c] to-[#5a2d18]",
   },
   {
     quote:
-      "Working with Dhyey was a fantastic experience. He's professional, responsive, and always goes the extra mile to deliver high-quality work.",
-    name: "Rohan Mehta",
-    role: "CEO",
-    company: "AnalyticsPro",
-    initials: "RM",
+      "Yashvardhan showed remarkable attention to detail and analytical sincerity. He mastered complex principles with high accuracy. His initiative makes him a massive asset.",
+    name: "Siddhartha Bhardwaj",
+    role: "Founder",
+    company: "CA Siddhartha Bhardwaj & Associates",
+    initials: "SB",
     tone: "from-[#f1cfb6] via-[#97613f] to-[#412113]",
   },
   {
     quote:
-      "The designs were not only visually stunning but also helped us increase user engagement and conversions significantly.",
-    name: "Priya Shah",
-    role: "Marketing Head",
-    company: "Foodie Express",
-    initials: "PS",
+      "Yashvardhan’s professionalism and enthusiasm are commendable. He adapts quickly to fast-paced environments and communicates effectively. He is a motivated individual with potential.",
+    name: "Ankush Tomar",
+    role: "Team Lead",
+    company: "Ienergizer",
+    initials: "AT",
     tone: "from-[#f4d1ca] via-[#ad684f] to-[#57291b]",
   },
 ] as const;
@@ -87,24 +87,24 @@ const brands = [
     image: "/Home/Testimonials/Logo High Res.png",
     width: 1024,
     height: 216,
-    maxWidth: 200,
-    maxHeight: 26,
+    maxWidth: 240,
+    maxHeight: 32,
   },
   {
     name: "Logo Two",
     image: "/Home/Testimonials/Logo WIthout BG - Copy.png",
     width: 901,
     height: 188,
-    maxWidth: 182,
-    maxHeight: 28,
+    maxWidth: 220,
+    maxHeight: 34,
   },
   {
     name: "Logo Three",
     image: "/Home/Testimonials/Screenshot 2026-04-27 225754.png",
     width: 1536,
     height: 1024,
-    maxWidth: 186,
-    maxHeight: 30,
+    maxWidth: 226,
+    maxHeight: 36,
   },
 ] as const;
 
@@ -123,13 +123,15 @@ function Pill({ children }: { children: ReactNode }) {
 function Panel({
   children,
   className = "",
+  unstyled = false,
 }: {
   children: ReactNode;
   className?: string;
+  unstyled?: boolean;
 }) {
   return (
     <div
-      className={`rounded-[24px] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.015),rgba(251,82,9,0.05))] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] ${className}`}
+      className={`${unstyled ? "" : "rounded-[24px] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.015),rgba(251,82,9,0.05))] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"} ${className}`}
     >
       {children}
     </div>
@@ -471,6 +473,8 @@ export function Testimonials() {
                 </p>
               </Panel>
 
+{/* Achievements panel hidden for now */}
+              {/* 
               <Panel className="p-4 lg:p-5">
                 <div className="flex items-center gap-3">
                   <TrophyIcon className="h-5 w-5 text-[#fb5209]" />
@@ -495,6 +499,7 @@ export function Testimonials() {
                   ))}
                 </div>
               </Panel>
+              */}
             </aside>
           </div>
 
@@ -523,22 +528,30 @@ export function Testimonials() {
             </div>
           </Panel>
 
-          <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-start">
-            <Panel className="w-full self-start p-5 lg:w-fit lg:max-w-none lg:p-6">
+          <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-stretch">
+            <Panel
+              unstyled
+              className="w-full self-start p-5 lg:min-h-[210px] lg:w-fit lg:self-stretch lg:max-w-none lg:p-6"
+            >
               <h3 className="text-[18px] font-medium text-white">
                 Trusted By Amazing Brands
               </h3>
 
-              <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:flex-nowrap">
-                {brands.map((brand) => (
-                  <div key={brand.name} className="flex min-h-[40px] items-center justify-start">
+              <div className="mt-6 grid grid-cols-1 justify-items-center gap-x-8 gap-y-4 sm:grid-cols-2 sm:gap-y-5">
+                {brands.map((brand, index) => (
+                  <div
+                    key={brand.name}
+                    className={`flex min-h-[52px] w-full items-center justify-center ${
+                      index === brands.length - 1 ? "sm:col-span-2" : ""
+                    }`}
+                  >
                     <div className="opacity-90">
                       <Image
                         src={brand.image}
                         alt={brand.name}
                         width={brand.width}
                         height={brand.height}
-                        className="h-auto w-auto object-contain object-left"
+                        className="h-auto w-auto object-contain object-center"
                         style={{
                           maxWidth: `${brand.maxWidth}px`,
                           maxHeight: `${brand.maxHeight}px`,
@@ -553,9 +566,12 @@ export function Testimonials() {
               </div>
             </Panel>
 
-            <Panel className="relative w-full min-h-[190px] overflow-visible p-5 lg:min-h-[210px] lg:flex-1 lg:p-6">
+            <Panel
+              unstyled
+              className="relative w-full min-h-[190px] overflow-visible p-5 lg:min-h-[210px] lg:flex-1 lg:p-6"
+            >
               <div className="relative z-10 max-w-[360px]">
-                <h3 className="max-w-[320px] text-[20px] font-medium leading-[1.2] text-white sm:text-[22px]">
+                <h3 className="whitespace-nowrap text-[18px] font-medium leading-[1.2] text-white sm:text-[20px]">
                   Let&apos;s Create Something Amazing Together!
                 </h3>
                 <p className="mt-3 max-w-[320px] text-[14px] leading-[1.6] text-white/70">
@@ -580,13 +596,13 @@ export function Testimonials() {
                 </div>
               </div>
 
-              <div className="pointer-events-none absolute top-1/2 right-[-92px] h-[360px] w-[360px] -translate-y-1/2">
+              <div className="pointer-events-none absolute top-1/2 right-[-92px] h-[420px] w-[420px] -translate-y-1/2">
                 <Image
                   src="/Home/Testimonials/Bottom Right Flash Graphic.png"
                   alt="Flash graphic accent"
                   fill
                   className="object-contain object-center"
-                  sizes="360px"
+                  sizes="420px"
                 />
               </div>
             </Panel>
