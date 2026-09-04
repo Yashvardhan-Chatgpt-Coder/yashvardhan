@@ -15,15 +15,7 @@ const navItems = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-  const [showNotice, setShowNotice] = useState(false);
-  const [renderNotice, setRenderNotice] = useState(true);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowNotice(true);
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -95,7 +87,7 @@ export function Navbar() {
     <>
     <header 
       className={`fixed top-0 left-0 right-0 z-[999] transition-all duration-300 ${
-        scrolled ? "py-1" : "py-2"
+        scrolled ? "py-1" : "py-1.5"
       }`}
     >
       <div className="mx-auto w-full max-w-[1200px] px-6 lg:px-12">
@@ -107,7 +99,7 @@ export function Navbar() {
           }`}
         >
           {/* Logo */}
-          <div className="text-[22px] font-semibold text-white pl-4">
+          <div className="text-[18px] font-semibold text-white pl-4">
             Yashvardhan<span className="text-[#FF6A00]">.</span>
           </div>
 
@@ -121,7 +113,7 @@ export function Navbar() {
 
           {/* Desktop Nav Actions */}
           <div className="hidden lg:flex items-center gap-4">
-            <nav className="h-[46px] flex items-center gap-1 rounded-full border border-white/30 bg-[#111111]/80 px-2 backdrop-blur-md">
+            <nav className="h-[40px] flex items-center gap-1 rounded-full border border-white/30 bg-[#111111]/80 px-1.5 backdrop-blur-md">
               {navItems.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -129,7 +121,7 @@ export function Navbar() {
                     key={item.label}
                     href={`#${item.id}`}
                     onClick={(e) => scrollToSection(e, item.id)}
-                    className={`rounded-full px-5 py-2 text-[13px] transition-all duration-300 ${
+                    className={`rounded-full px-4 py-1.5 text-[12px] transition-all duration-300 ${
                       isActive
                         ? "bg-[#fb5209] font-semibold text-white"
                         : "text-[#EAEAEA] hover:bg-white/10 hover:text-white"
@@ -145,46 +137,19 @@ export function Navbar() {
             <a 
               href="/Yashvardhan Chauhan Resume.pdf" 
               download="Yashvardhan Chauhan Resume.pdf"
-              className="flex h-[46px] items-center gap-2 rounded-full border border-[#fb5209] px-5 text-[13px] text-white transition-colors hover:bg-white/5"
+              className="flex h-[40px] items-center gap-2 rounded-full border border-[#fb5209] px-4 text-[12px] text-white transition-colors hover:bg-white/5"
             >
-              <div className="relative w-7 h-7 flex-shrink-0">
-                <Image src="/Home/Hero/Download%20Resume%20Icon.png" alt="Download" width={28} height={28} className="object-contain" />
+              <div className="relative w-6 h-6 flex-shrink-0">
+                <Image src="/Home/Hero/Download%20Resume%20Icon.png" alt="Download" width={24} height={24} className="object-contain" />
               </div>
-              <span className="leading-tight text-[11px] text-left">Download<br /><span className="opacity-70">Resume</span></span>
+              <span className="leading-tight text-[10px] text-left">Download<br /><span className="opacity-70 font-medium">Resume</span></span>
             </a>
           </div>
         </div>
       </div>
     </header>
     
-    {/* Development Notice - Positions itself below the fixed header card */}
-    {renderNotice && (
-      <div 
-        className={`fixed left-0 right-0 z-[998] flex items-center justify-center transition-all duration-250 cubic-bezier(0.175, 0.885, 0.32, 1.275) px-6 ${
-          scrolled ? "top-[58px]" : "top-[70px]"
-        } ${
-          showNotice 
-            ? "scale-100 opacity-100" 
-            : "scale-50 opacity-0 pointer-events-none"
-        }`}
-      >
-        <div className="relative flex w-full max-w-[1050px] items-center justify-center rounded-b-xl bg-red-600 px-4 py-1.5 backdrop-blur-md">
-          <p className="text-center text-[12px] font-normal text-white sm:text-[13px]">
-            This website is still under development and does not reflect final quality.
-          </p>
-          <button
-            onClick={() => {
-              setShowNotice(false);
-              setTimeout(() => setRenderNotice(false), 700);
-            }}
-            className="absolute right-2.5 rounded-full bg-white px-4 py-0.5 text-[11px] font-semibold text-red-600 shadow-sm transition-all hover:bg-gray-200 active:scale-95 cursor-pointer"
-            aria-label="Dismiss notice"
-          >
-            Alright
-          </button>
-        </div>
-      </div>
-    )}
+
     </>
   );
 }

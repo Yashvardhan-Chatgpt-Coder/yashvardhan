@@ -23,7 +23,7 @@ const projects = [
       "A warm, destination-led site that makes trip discovery and inquiries simple.",
     type: "Web Development",
     image: `https://res.cloudinary.com/dx4jjbav2/image/upload/${cloudinaryPortfolioTransform}/v1778308613/Paradise_Yatra_eapsja.jpg`,
-    url: "https://paradiseyatra.com",
+    url: "https://paradise-yatra.vercel.app/",
   },
   {
     id: "voya-trail",
